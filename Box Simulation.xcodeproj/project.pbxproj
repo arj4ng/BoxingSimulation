@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		96AE57EB2EE6FD49005F481A /* Boxer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96AE57EA2EE6FD3F005F481A /* Boxer.swift */; };
+		96AE57ED2EE6FE25005F481A /* Simulation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96AE57EC2EE6FE20005F481A /* Simulation.swift */; };
+		96AE57EF2EE7022D005F481A /* BoxingRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96AE57EE2EE70225005F481A /* BoxingRing.swift */; };
 		CE75F1B62C8B122D001AD0A3 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE75F1B52C8B122D001AD0A3 /* main.swift */; };
 /* End PBXBuildFile section */
 
@@ -23,6 +26,9 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		96AE57EA2EE6FD3F005F481A /* Boxer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Boxer.swift; sourceTree = "<group>"; };
+		96AE57EC2EE6FE20005F481A /* Simulation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Simulation.swift; sourceTree = "<group>"; };
+		96AE57EE2EE70225005F481A /* BoxingRing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoxingRing.swift; sourceTree = "<group>"; };
 		CE75F1B22C8B122D001AD0A3 /* Box Simulation */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = "Box Simulation"; sourceTree = BUILT_PRODUCTS_DIR; };
 		CE75F1B52C8B122D001AD0A3 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -58,6 +64,9 @@
 			isa = PBXGroup;
 			children = (
 				CE75F1B52C8B122D001AD0A3 /* main.swift */,
+				96AE57EE2EE70225005F481A /* BoxingRing.swift */,
+				96AE57EA2EE6FD3F005F481A /* Boxer.swift */,
+				96AE57EC2EE6FE20005F481A /* Simulation.swift */,
 			);
 			path = "Box Simulation";
 			sourceTree = "<group>";
@@ -90,7 +99,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 1540;
-				LastUpgradeCheck = 1540;
+				LastUpgradeCheck = 2600;
 				TargetAttributes = {
 					CE75F1B12C8B122D001AD0A3 = {
 						CreatedOnToolsVersion = 15.4;
@@ -120,6 +129,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				96AE57EB2EE6FD49005F481A /* Boxer.swift in Sources */,
+				96AE57ED2EE6FE25005F481A /* Simulation.swift in Sources */,
+				96AE57EF2EE7022D005F481A /* BoxingRing.swift in Sources */,
 				CE75F1B62C8B122D001AD0A3 /* main.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -161,6 +173,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -185,6 +198,7 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -224,6 +238,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -241,6 +256,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 			};
 			name = Release;
@@ -249,6 +265,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
+				DEAD_CODE_STRIPPING = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 			};
@@ -258,6 +275,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
+				DEAD_CODE_STRIPPING = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 			};
