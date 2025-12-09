@@ -80,14 +80,18 @@ let indoorRing = BoxingRing(
     name: "Champions Arena",
     land: "Deutschland",
     anzahlZuschauer: 15000,
-    outdoor: false
+    outdoor: false,
+    boxer1: boxerA,
+    boxer2: boxerB
 )
 
 let outdoorRing = BoxingRing(
     name: "Desert Storm Arena",
     land: "Vereinigte Arabische Emirate",
     anzahlZuschauer: 32000,
-    outdoor: true
+    outdoor: true,
+    boxer1: boxerA,
+    boxer2: boxerB
 )
 
 // Erste Programmausgabe
@@ -104,9 +108,18 @@ pause(0.3)
 print("\n══════════[ #88 FAVORIT BESTIMMEN ]══════════\n")
 pause(0.3)
 
-// Gesamtwerte berechnen
-let gesamtA = boxerA.lebenspunkte + boxerA.kampfstaerke + boxerA.ausdauer + boxerA.trefferquote
-let gesamtB = boxerB.lebenspunkte + boxerB.kampfstaerke + boxerB.ausdauer + boxerB.trefferquote
+/// Gesamtwerte berechnen
+let lpA = Double(boxerA.lebenspunkte)
+let ksA = boxerA.kampfstaerke
+let auA = boxerA.ausdauer
+let tqA = Double(boxerA.trefferquote)
+let gesamtA = lpA + ksA + Double(auA) + tqA
+
+let lpB = Double(boxerB.lebenspunkte)
+let ksB = boxerB.kampfstaerke
+let auB = boxerB.ausdauer
+let tqB = Double(boxerB.trefferquote)
+let gesamtB = lpB + ksB + Double(auB) + tqB
 
 print("Gesamtwert \(boxerA.vorname) \(boxerA.nachname): \(gesamtA)")
 print("Gesamtwert \(boxerB.vorname) \(boxerB.nachname): \(gesamtB)\n")
@@ -148,3 +161,80 @@ print(mike.alter)   // Wird automatisch berechnet
 
 print()
 pause(0.3)
+
+
+// MARK: ╔═ [ TASK #94 ] ═════════╗
+// MARK: ║     METHODEN TEST      ║
+// MARK: ╚════════════════════════╝
+
+print("\n══════════[ #94 METHODEN TESTEN ]══════════\n")
+pause(0.3)
+
+print("┌───────────── Methoden-Test ─────────────┐")
+print("│ Alle Methoden werden einmal ausgeführt… │")
+print("└─────────────────────────────────────────┘\n")
+
+// Boxer-Beschreibung
+print("→ description() von boxer1:")
+boxer1.description()
+pause(0.4)
+
+print("→ description() von boxer2:")
+boxer2.description()
+pause(0.4)
+
+
+// Geburtstag (Simulation, kein echter Wert)
+print("\n→ geburtstag() von boxer1:")
+boxer1.geburtstag()
+pause(0.4)
+
+print("\n→ geburtstag() von boxer2:")
+boxer2.geburtstag()
+pause(0.4)
+
+
+// Training
+print("\n→ training() von boxer1:")
+boxer1.training()
+pause(0.4)
+
+print("\n→ training() von boxer2:")
+boxer2.training()
+pause(0.4)
+
+print("\n══════════[ ENDE TASK #94 ]══════════\n")
+
+
+// MARK: ╔═ [ Task #97 ] ═══════════════════════════╗
+// MARK: ║ Erzeugt eine veränderte BoxingRing-Kopie ║
+// MARK: ╚══════════════════════════════════════════╝
+
+func neuerBoxer(in ring: BoxingRing, neuerBoxer: Boxer) -> BoxingRing {
+    var kopie = ring
+    kopie.boxer1 = neuerBoxer
+    return kopie
+}
+
+
+print("\n══════════[ #97 BOXER AUSTAUSCHEN ]══════════\n")
+
+// Beispiel: Neuer Boxer, der den alten boxer1 ersetzt
+let neuerGuy = Boxer(
+    vorname: "Ares",
+    nachname: "Black",
+    alter: 30,
+    nationalitaet: "Griechenland",
+    lebenspunkte: 130,
+    kampfstaerke: 22,
+    ausdauer: 90,
+    trefferquote: 74
+)
+
+// AUSGETAUSCHTER Ring (Kopie!)
+let ringMitNeuemBoxer = neuerBoxer(in: indoorRing, neuerBoxer: neuerGuy)
+
+print("Alter Boxer1 im Original-Ring war: \(indoorRing.boxer1.vorname)")
+print("Neuer Boxer1 im veränderten Ring ist: \(ringMitNeuemBoxer.boxer1.vorname)")
+
+print("\n══════════[ ENDE TASK #97 ]══════════\n")
