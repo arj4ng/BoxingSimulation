@@ -81,15 +81,17 @@ let indoorRing = BoxingRing(
     land: "Deutschland",
     anzahlZuschauer: 15000,
     outdoor: false,
+    wetter: .bedeckt,
     boxer1: boxerA,
     boxer2: boxerB
 )
 
 let outdoorRing = BoxingRing(
     name: "Desert Storm Arena",
-    land: "Vereinigte Arabische Emirate",
+    land: "VAE",
     anzahlZuschauer: 32000,
     outdoor: true,
+    wetter: .sonnig,
     boxer1: boxerA,
     boxer2: boxerB
 )
@@ -238,3 +240,45 @@ print("Alter Boxer1 im Original-Ring war: \(indoorRing.boxer1.vorname)")
 print("Neuer Boxer1 im veränderten Ring ist: \(ringMitNeuemBoxer.boxer1.vorname)")
 
 print("\n══════════[ ENDE TASK #97 ]══════════\n")
+
+
+
+// MARK: ╔═ [ Task #103 ] ═════════════╗
+// MARK: ║     KAMPFRUNDEN TESTEN      ║
+// MARK: ╚═════════════════════════════╝
+print("\n══════════[ TASK #103 ]══════════\n")
+
+let ring = BoxingRing(
+    name: "Champions Arena",
+    land: "Deutschland",
+    anzahlZuschauer: 15000,
+    outdoor: false,
+    wetter: .bedeckt,
+    boxer1: boxer1,
+    boxer2: boxer2
+)
+
+// Gemeinsames Training (Task #98)
+var ringTraining = ring
+ringTraining.gemeinsamesTraining()
+
+// Kampfrunden ausgeben (Task #103)
+ringTraining.druckeRunden()
+
+
+// MARK: ╔═ [ Task #104 ] ═════════════╗
+// MARK: ║       WETTER TESTEN         ║
+// MARK: ╚═════════════════════════════╝
+
+print("\n══════════[ TASK #104 ]══════════\n")
+pause(0.3)
+
+print("Wetteransage für den Indoor-Ring:")
+indoorRing.wetterAnsage()
+pause(0.4)
+
+print("Wetteransage für den Outdoor-Ring:")
+outdoorRing.wetterAnsage()
+pause(0.4)
+
+print("\n══════════[ ENDE TASK #104 ]══════════\n")
