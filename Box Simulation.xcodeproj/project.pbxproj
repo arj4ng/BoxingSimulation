@@ -7,10 +7,10 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		967E7DDB2EEAF76A00F62EF7 /* Enums.swift in Sources */ = {isa = PBXBuildFile; fileRef = 967E7DDA2EEAF75500F62EF7 /* Enums.swift */; };
 		96AE57EB2EE6FD49005F481A /* Boxer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96AE57EA2EE6FD3F005F481A /* Boxer.swift */; };
 		96AE57ED2EE6FE25005F481A /* Simulation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96AE57EC2EE6FE20005F481A /* Simulation.swift */; };
 		96AE57EF2EE7022D005F481A /* BoxingRing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96AE57EE2EE70225005F481A /* BoxingRing.swift */; };
-		96C162DD2EEA104E0067A6E8 /* Wetter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96C162DC2EEA10490067A6E8 /* Wetter.swift */; };
 		CE75F1B62C8B122D001AD0A3 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE75F1B52C8B122D001AD0A3 /* main.swift */; };
 /* End PBXBuildFile section */
 
@@ -27,10 +27,10 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		967E7DDA2EEAF75500F62EF7 /* Enums.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Enums.swift; sourceTree = "<group>"; };
 		96AE57EA2EE6FD3F005F481A /* Boxer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Boxer.swift; sourceTree = "<group>"; };
 		96AE57EC2EE6FE20005F481A /* Simulation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Simulation.swift; sourceTree = "<group>"; };
 		96AE57EE2EE70225005F481A /* BoxingRing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoxingRing.swift; sourceTree = "<group>"; };
-		96C162DC2EEA10490067A6E8 /* Wetter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Wetter.swift; sourceTree = "<group>"; };
 		CE75F1B22C8B122D001AD0A3 /* Box Simulation */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = "Box Simulation"; sourceTree = BUILT_PRODUCTS_DIR; };
 		CE75F1B52C8B122D001AD0A3 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -66,8 +66,8 @@
 			isa = PBXGroup;
 			children = (
 				CE75F1B52C8B122D001AD0A3 /* main.swift */,
+				967E7DDA2EEAF75500F62EF7 /* Enums.swift */,
 				96AE57EE2EE70225005F481A /* BoxingRing.swift */,
-				96C162DC2EEA10490067A6E8 /* Wetter.swift */,
 				96AE57EA2EE6FD3F005F481A /* Boxer.swift */,
 				96AE57EC2EE6FE20005F481A /* Simulation.swift */,
 			);
@@ -134,8 +134,8 @@
 			files = (
 				96AE57EB2EE6FD49005F481A /* Boxer.swift in Sources */,
 				96AE57ED2EE6FE25005F481A /* Simulation.swift in Sources */,
-				96C162DD2EEA104E0067A6E8 /* Wetter.swift in Sources */,
 				96AE57EF2EE7022D005F481A /* BoxingRing.swift in Sources */,
+				967E7DDB2EEAF76A00F62EF7 /* Enums.swift in Sources */,
 				CE75F1B62C8B122D001AD0A3 /* main.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

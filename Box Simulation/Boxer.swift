@@ -2,7 +2,7 @@
 //  /Boxer.swift
 //
 //
-//  Created by Arjang Khademi on 01.12.25.
+//  Created by Arjang Khademi
 //
 /*
   █████╗ ██████╗      ██╗ ██╗  ██╗ ███╗   ██╗  ██████╗
@@ -22,13 +22,19 @@ import Foundation
 
 struct Boxer {
     
-    // MARK: ─── Stammdaten ────────────────────────────────
+    // MARK: ╔═ [ Stammdaten ] ═══════╗
+    // MARK: ║      struct boxer      ║
+    // MARK: ╚════════════════════════╝
+    
     let vorname: String        // Vorname des Boxers
     let nachname: String       // Nachname des Boxers
     var alter: Int             // Alter in Jahren (muss var sein für Geburtstag)
     let nationalitaet: String  // Herkunft / Nationalität
     
-    // MARK: ─── Kampf-Attribute (mit Ausrufen) ───────────────────────
+    
+    // MARK: ╔═ [ Kampf-Attribute ] ══════╗
+    // MARK: ║      mit Ausrufen          ║
+    // MARK: ╚════════════════════════════╝
 
     var lebenspunkte: Int {      // Lebenspunkte (K.O. bei 0)
         didSet {
@@ -64,6 +70,16 @@ struct Boxer {
         }
     }
     
+
+    // MARK: ╔═ [ Geheime Schwäche ] ════╗
+    // MARK: ║      private let          ║
+    // MARK: ╚═══════════════════════════╝
+    
+    private let weakness: Weakness   // Schwäche ist nur im Struct sichtbar
+    
+    // Zählt, wie viele Boxer-Instanzen insgesamt erstellt wurden
+    static var gesamtAnzahl = 0      // aus Task #111
+    
     // MARK: ─── Initializer #1 (Alter direkt) ─────────────
     init(
         vorname: String,
@@ -73,7 +89,8 @@ struct Boxer {
         lebenspunkte: Int,
         kampfstaerke: Int,
         ausdauer: Int,
-        trefferquote: Int
+        trefferquote: Int,
+        weakness: Weakness
     ) {
         self.vorname = vorname
         self.nachname = nachname
@@ -83,22 +100,26 @@ struct Boxer {
         self.kampfstaerke = Double(kampfstaerke)
         self.ausdauer = ausdauer
         self.trefferquote = trefferquote
+        self.weakness = weakness
+        
+        Boxer.gesamtAnzahl += 1   // ⬅️ Task 111: Zähler hoch
     }
-    
     
     // MARK: ╔═ [ TASK #89 Initializer ] ══╗
     // MARK: ║       Geburtsdatum →        ║
     // MARK: ║      Alter berechnen        ║
     // MARK: ╚═════════════════════════════╝
+    
     init(
         vorname: String,
         nachname: String,
-        geburtsdatum: Date,          // Statt Alter → Geburtsdatum
+        geburtsdatum: Date,
         nationalitaet: String,
         lebenspunkte: Int,
         kampfstaerke: Int,
         ausdauer: Int,
-        trefferquote: Int
+        trefferquote: Int,
+        weakness: Weakness
     ) {
         self.vorname = vorname
         self.nachname = nachname
@@ -107,16 +128,15 @@ struct Boxer {
         self.kampfstaerke = Double(kampfstaerke)
         self.ausdauer = ausdauer
         self.trefferquote = trefferquote
+        self.weakness = weakness
+        Boxer.gesamtAnzahl += 1
+
         
-        // ─── Altersberechnung (Jahre) ─────────────────────────────────────
-        let heute = Date()
-        let kalender = Calendar.current
-        
-        let jahre = kalender
-            .dateComponents([.year], from: geburtsdatum, to: heute)
-            .year ?? 0
-        
-        self.alter = jahre      // Berechnetes Alter zuweisen
+        // Alter aus Geburtsdatum berechnen
+        let calendar = Calendar.current
+        let now = Date()
+        let components = calendar.dateComponents([.year], from: geburtsdatum, to: now)
+        self.alter = components.year ?? 0
     }
     
     // MARK: ╔═ [ TASK #92 Methoden ] ═══════════════╗
@@ -128,28 +148,41 @@ struct Boxer {
         print("\(vorname) \(nachname) (\(alter))")
     }
     
-    /// Erhöht das Alter des Boxers um 1 Jahr.
+    /// „Simulierter“ Geburtstag des Boxers.
+    /// (Wir geben nur den Text aus, statt wirklich das Alter zu verändern.)
     func geburtstag() {
         let neuesAlter = alter + 1
         print("🎉 \(vorname) hat Geburtstag! Er wäre jetzt \(neuesAlter).")
     }
+    
     // MARK: ╔═ [ TASK #93 Trainingsmethoden ] ═════════════╗
     // MARK: ║  Training & Regeneration für den Boxer       ║
     // MARK: ╚══════════════════════════════════════════════╝
 
     func training() {
-            print("\n───[ TRAINING ]────────────────────────────")
-            
-            if ausdauer < 10 {
-                print("⚠️  \(vorname) hat zu wenig Ausdauer (\(ausdauer)) für ein Training.")
-                print("──────────────────────────────────────────\n")
-                return
-            }
-            
-            print("🏋️‍♂️  \(vorname) absolviert eine harte Trainingseinheit ...")
-            print("➕ Würde Kampfkraft erhöhen: +10")
-            print("➖ Würde Ausdauer reduzieren: -10")
+        print("\n───[ TRAINING ]────────────────────────────")
+        
+        if ausdauer < 10 {
+            print("⚠️  \(vorname) hat zu wenig Ausdauer (\(ausdauer)) für ein Training.")
             print("──────────────────────────────────────────\n")
+            return
+        
         }
+        
+        print("🏋️‍♂️  \(vorname) absolviert eine harte Trainingseinheit ...")
+        print("➕ Würde Kampfkraft erhöhen: +10")
+        print("➖ Würde Ausdauer reduzieren: -10")
+        print("──────────────────────────────────────────\n")
+    }
+    
+    // MARK: ╔═ [ TASK #110 Weakness ausgeben ] ════════════╗
+    // MARK: ║      Geheime Schwäche „entlocken“            ║
+    // MARK: ╚══════════════════════════════════════════════╝
+    
+    func zeigeWeakness() {
+        print("Die Schwäche des Boxers \(vorname) \(nachname) ist: \(weakness.rawValue)")
+    }
+    
+    
+    
 }
-

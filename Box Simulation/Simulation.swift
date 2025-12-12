@@ -2,7 +2,7 @@
 //  /Simulation.swift
 //
 //
-//  Created by Arjang Khademi on 01.12.25.
+//  Created by Arjang Khademi
 //
 /*
   █████╗ ██████╗      ██╗ ██╗  ██╗ ███╗   ██╗  ██████╗
@@ -19,14 +19,15 @@
 // MARK: ╚═══════════════════════════════╝
 
 let boxer1 = Boxer(
-    vorname: "Dante",
-    nachname: "Reign",
+    vorname: "Boris",
+    nachname: "Boxmeister",
     alter: 29,
     nationalitaet: "Deutschland",
-    lebenspunkte: 120,
-    kampfstaerke: 18,
-    ausdauer: 85,
-    trefferquote: 72
+    lebenspunkte: 100,
+    kampfstaerke: 15,
+    ausdauer: 80,
+    trefferquote: 75,
+    weakness: .linkerSchlag
 )
 
 let boxer2 = Boxer(
@@ -37,5 +38,6 @@ let boxer2 = Boxer(
     lebenspunkte: 110,
     kampfstaerke: 20,
     ausdauer: 78,
-    trefferquote: 69
+    trefferquote: 69,
+    weakness: .rechterSchlag
 )
